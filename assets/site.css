@@ -626,3 +626,9 @@ ol.r4-path{margin:0;padding:0 0 0 34px;list-style:none}
 }
 @media (prefers-reduced-transparency:reduce){.r4n-in{background:rgba(14,19,29,.96)}.r4n[data-theme=light] .r4n-in{background:rgba(251,249,244,.97)}}
 @media print{.r4n,.r4n-sheet,.r4f-cols{display:none}.dark,.r4-night{background:#fff;color:#000}}
+
+/* brand: the AUTOMAIT "A" badge and wordmark, kept from the original identity */
+.r4n-logo img.mk,.logo img.mk{width:30px;height:30px;flex:none;border-radius:8px;display:block}
+.r4n-logo span,.logo span{letter-spacing:.02em;font-stretch:100%}
+.r4n-logo b,.logo b{font-weight:inherit;background:linear-gradient(var(--sun),var(--sun)) 0 100%/100% 3px no-repeat;padding-bottom:3px}
+@media (max-width:560px){.r4n-logo img.mk,.logo img.mk{width:27px;height:27px}}

@@ -13,7 +13,7 @@ Usage: python _r4/apply_shell.py [file ...]   (no args = every page except the o
 import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "r4-1"
+V = "r4-2"
 SKIP = {"index.html", "work/index.html", "trades/index.html", "about/index.html", "session/index.html",
         "google8b47bb2eccb34e3b.html", "oauth/etsy/index.html"}
 SKIP_DIRS = ("d/", "_r4/", ".git/")
@@ -33,7 +33,7 @@ def nav(current):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in LINKS)
     menu = "".join(f'<a href="{h}">{t}</a>' for h, t in LINKS)
     return (f'{SPRITE}\n<header class="r4n" data-theme="dark">\n  <nav class="r4n-in" aria-label="Main">\n'
-            f'    <a class="r4n-logo" href="/" aria-label="AUTOMAIT home"><svg viewBox="0 0 32 20" aria-hidden="true"><use href="#r4mark"/></svg><span>AUTOMAIT</span></a>\n'
+            f'    <a class="r4n-logo" href="/" aria-label="AUTOMAIT home"><img class="mk" src="/favicon.svg" width="30" height="30" alt=""><span>AUTOM<b>AI</b>T</span></a>\n'
             f'    <div class="r4n-links">{links}</div>\n'
             f'    <a class="btn btn-go r4n-cta" href="{CHAT}">Book a free chat</a>\n'
             f'    <button class="r4n-menu" type="button" aria-expanded="false" aria-controls="r4menu" aria-label="Menu"><i></i><i></i></button>\n'
@@ -42,7 +42,7 @@ def nav(current):
 
 FOOTER = f'''<footer class="r4f">
   <div class="w">
-    <div class="r4f-top"><a class="r4n-logo" href="/" aria-label="AUTOMAIT home"><svg viewBox="0 0 32 20" aria-hidden="true"><use href="#r4mark"/></svg><span>AUTOMAIT</span></a><a class="r4f-mail" href="mailto:hello@automait.au">hello@automait.au</a></div>
+    <div class="r4f-top"><a class="r4n-logo" href="/" aria-label="AUTOMAIT home"><img class="mk" src="/favicon.svg" width="30" height="30" alt=""><span>AUTOM<b>AI</b>T</span></a><a class="r4f-mail" href="mailto:hello@automait.au">hello@automait.au</a></div>
     <div class="r4f-cols">
       <nav aria-label="AUTOMAIT"><b>AUTOMAIT</b><a href="/work/">Our work</a><a href="/trades/">Trade businesses</a><a href="/about/">About</a><a href="/session/">Free AI session</a><a href="/blog/">Blog</a></nav>
       <nav aria-label="Shop"><b>Shop</b><a href="/shop/">Everything we sell</a><a href="/templates/">Templates</a><a href="/skills/">AI Operator Pack</a><a href="/tools/">Free calculators</a></nav>

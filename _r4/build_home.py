@@ -9,7 +9,7 @@ def one(pat, rep, flags=re.S, n=1):
     s2, c = re.subn(pat, rep, s, flags=flags)
     assert c == n, (pat[:60], c)
     s = s2
-V = 'r4-1'
+V = 'r4-2'
 one(r'<!doctype html>\n<!--.*?-->\n', '<!doctype html>\n<!-- AUTOMAIT home (R4, Dec 2026). One night at a small business desk, sorted by morning. Notes: _r4/ in the repo. -->\n')
 FAQ = [("What does it cost?", "Every job starts with a written, fixed quote that names the outcome and the price, before anything is paid. The first chat is free."),
        ("Is there a lock-in contract?", "No, there's no lock-in contract."),

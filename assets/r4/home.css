@@ -478,7 +478,7 @@ kbd{display:inline-flex;align-items:center;height:22px;padding:0 6px;border-radi
   .of-copy .h3{max-width:22ch}
 }
 @media (max-width:860px){
-  .anim .storm{height:620vh}
+  .anim .storm{height:860vh}
   .hero{padding-top:118px;padding-bottom:40px}
   .h1{font-size:clamp(40px,11.4vw,62px);font-stretch:96%}
   .hero-sub{font-size:16.5px;max-width:30ch}
@@ -554,3 +554,9 @@ kbd{display:inline-flex;align-items:center;height:22px;padding:0 6px;border-radi
 /* ── still capture mode (renders the 3D poster images) ── */
 .still main>*:not(.storm),.still .nav,.still .foot,.still .rail{visibility:hidden}
 .still .hero,.still .chap,.still .tags,.still .plabels,.still .veil,.still .poster{visibility:hidden!important}
+
+/* brand: the AUTOMAIT "A" badge and wordmark, kept from the original identity */
+.r4n-logo img.mk,.logo img.mk{width:30px;height:30px;flex:none;border-radius:8px;display:block}
+.r4n-logo span,.logo span{letter-spacing:.02em;font-stretch:100%}
+.r4n-logo b,.logo b{font-weight:inherit;background:linear-gradient(var(--sun),var(--sun)) 0 100%/100% 3px no-repeat;padding-bottom:3px}
+@media (max-width:560px){.r4n-logo img.mk,.logo img.mk{width:27px;height:27px}}

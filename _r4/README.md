@@ -12,7 +12,7 @@ Folders starting with `_` are not published by GitHub Pages (Jekyll), so this fo
 ## The shell
 - Header: `<header class="r4n">` (floating nav, phone menu `#r4menu`). Footer: `<footer class="r4f">`. Script: `/assets/r4/site.js` (menu, nav colour, reveals, headline blur, magnetic button).
 - Each R4 page has `<meta name="automait-design" content="r4">` in its head.
-- Cache: links carry `?v=r4-1`. When you change `assets/site.css` or `assets/r4/site.js`, bump the number in every page (search and replace `v=r4-1`).
+- Cache: links carry `?v=r4-2`. When you change `assets/site.css` or `assets/r4/site.js`, bump the number in every page (search and replace `v=r4-2`).
 
 ## Adding a blog post
 1. Easiest: copy an existing post folder (they are all R4 now) and replace the title, meta, canonical, JSON-LD, hero and `.prose` body.

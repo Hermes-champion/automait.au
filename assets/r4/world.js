@@ -554,6 +554,7 @@ async function boot() {
 
   let time = 0, last = performance.now(), firstFrame = true, slowAcc = 0, slowN = 0, frameN = 0;
   const RMEDIA = matchMedia('(prefers-reduced-motion: reduce)');
+  const TOUCH = matchMedia('(pointer: coarse)').matches; let spS = null;   // smoothed storm progress
   let vis = false, rect = null;
   function stageRect() { const r = stage.getBoundingClientRect(); rect = r; vis = r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight; }
   function progressOf(sec) { const r = sec.getBoundingClientRect(), len = r.height - innerHeight; return len > 1 ? sat(-r.top / len) : 0; }
@@ -637,7 +638,10 @@ async function boot() {
     uTime.value = time; dustMat.uniforms.uT.value = time;
 
     // scroll state
-    const sp = STILL === 'storm' ? 0.0 : STILL === 'order' ? 0.84 : progressOf(stormSec);
+    const rawSp = STILL === 'storm' ? 0.0 : STILL === 'order' ? 0.84 : progressOf(stormSec);
+    if (spS === null || STILL || reduce || firstFrame) spS = rawSp;
+    else spS += (rawSp - spS) * (1 - Math.exp(-(TOUCH ? 2.6 : 14) * Math.min(dt, 0.1)));
+    const sp = spS;
     const orderStart = K.order[0];
     const dW = easeIO(env4(sp, K.desk));
     const energy = (1 - 0.72 * dW) * (1 - smooth(orderStart - 0.03, orderStart + 0.1, sp));

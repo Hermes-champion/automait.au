@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
     tl.fromTo(plab.children, { y: 14 }, { y: 0, duration: K.labels[1] - K.labels[0], stagger: 0.004, ease: 'power2.out' }, K.labels[0]);
     tl.set({}, {}, 1);
     var shown = [false, false, false, false], lastN = -1;
-    ST.create({ trigger: '#top', start: 'top top', end: 'bottom bottom', scrub: true, animation: tl,
+    ST.create({ trigger: '#top', start: 'top top', end: 'bottom bottom', scrub: (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 1.4 : true, animation: tl,
       onUpdate: function (s) {
         var p = s.progress;
         // night to dawn: the veil and the bottom fade follow the 3D sky colour
