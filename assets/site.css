@@ -680,3 +680,4 @@ ol.r4-path{margin:0;padding:0 0 0 34px;list-style:none}
 .bk-alt{margin-top:22px;color:var(--muted)}
 .bk-done .r4-big{margin-top:6px}
 .bk [hidden]{display:none!important}
+.bk>*{min-width:0}
