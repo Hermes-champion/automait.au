@@ -18,8 +18,7 @@ SKIP = {"index.html", "work/index.html", "trades/index.html", "about/index.html"
         "google8b47bb2eccb34e3b.html", "oauth/etsy/index.html"}
 SKIP_DIRS = ("d/", "_r4/", ".git/")
 
-CHAT = ("mailto:hello@automait.au?subject=Free%20chat&amp;body=Business%20name%3A%0AWhat%20you%20do%3A%0A"
-        "What%20manual%20work%20takes%20up%20your%20week%3A%0A")
+CHAT = "/book/"   # the booking page (was an email draft until 14 Dec 2026)
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900'
          '&amp;family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&amp;family=Martian+Mono:wdth,wght@75..112.5,400..700&amp;display=swap">')
