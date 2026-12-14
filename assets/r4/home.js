@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (Math.abs(n - lastN) > 0.004) {
           lastN = n; var bg = mix('#0B0F17', '#1B2846', n);
           st.style.setProperty('--veil', bg.replace('rgb', 'rgba').replace(')', ',' + (0.84 - 0.2 * n).toFixed(3) + ')'));
-          st.style.setProperty('--fade', bg); st.style.setProperty('--fadeA', seg(p, 0.86, 0.98).toFixed(3));
+          st.style.setProperty('--fade', bg); st.style.setProperty('--fadeA', seg(p, 0.935, 0.995).toFixed(3));
           if (R4.glFailed || !html.classList.contains('gl-on')) d.body.style.background = bg;
         }
         // chapter times flip when each chapter arrives
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // the turn line lights word by word
         var lp = seg(p, K.lit[0], K.lit[1]), nW = lit.length;
         lit.forEach(function (s, i) { var v = clamp((lp - i / nW) * nW, 0, 1); if (s.__v !== v) { s.__v = v; s.style.setProperty('--lit', v.toFixed(3)); } });
-        if (poster) poster.classList.toggle('sorted', p > K.order[0] + 0.06);
+        if (poster) poster.classList.toggle('sorted', p > K.order[0] + 0.069);
       } });
   });
 

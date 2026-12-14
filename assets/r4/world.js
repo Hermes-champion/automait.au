@@ -531,7 +531,7 @@ async function boot() {
   const OPOS = PHONE ? [0.62, 8.2, 10.6] : [1.48, 3.7, 8.4], OTGT = PHONE ? [0.62, 0.0, 0.6] : [1.48, 0.45, 0.3];
   const DUPCS = PHONE ? [[-0.7, -0.42, -9.9], [0, -1.02, -9.4], [0.7, -0.42, -9.9]] : [[0.15, -0.25, -9.4], [1.62, -0.1, -9.0], [3.1, -0.25, -9.4]];
   const MAILC = PHONE ? [0.6, 0, 3.6] : [3.1, 0, 3.4];
-  const MAILLOOK = [0.43, 0.48, 0.56, 0.6];
+  const MAILLOOK = [0.493, 0.551, 0.643, 0.689];
 
   /* ---------------- DOM it renders under ---------------- */
   const stormSec = document.getElementById('top');
@@ -638,16 +638,16 @@ async function boot() {
     uTime.value = time; dustMat.uniforms.uT.value = time;
 
     // scroll state
-    const rawSp = STILL === 'storm' ? 0.0 : STILL === 'order' ? 0.84 : progressOf(stormSec);
+    const rawSp = STILL === 'storm' ? 0.0 : STILL === 'order' ? 0.964 : progressOf(stormSec);
     if (spS === null || STILL || reduce || firstFrame) spS = rawSp;
     else spS += (rawSp - spS) * (1 - Math.exp(-(TOUCH ? 2.6 : 14) * Math.min(dt, 0.1)));
     const sp = spS;
     const orderStart = K.order[0];
     const dW = easeIO(env4(sp, K.desk));
-    const energy = (1 - 0.72 * dW) * (1 - smooth(orderStart - 0.03, orderStart + 0.1, sp));
+    const energy = (1 - 0.72 * dW) * (1 - smooth(orderStart - 0.034, orderStart + 0.115, sp));
     const dupW = easeIO(env4(sp, K.dup));
     const mailP = sat((sp - K.mail[0]) / (K.mail[1] - K.mail[0]));
-    const mailW = env4(sp, [K.mail[0], K.mail[0] + 0.04, K.mail[1] + 0.01, K.mail[1] + 0.05]);
+    const mailW = env4(sp, [K.mail[0], K.mail[0] + 0.046, K.mail[1] + 0.011, K.mail[1] + 0.057]);
     const ordP = sat((sp - orderStart) / (K.order[1] - orderStart));
     const oW = easeIO(smooth(K.cam[0], K.cam[1], sp));
     const dawn = smooth(K.dawn[0], K.dawn[1], sp);
@@ -656,7 +656,7 @@ async function boot() {
     ptr.nx += (((ptr.x / W) * 2 - 1) * (ptr.x > -9000 ? 1 : 0) - ptr.nx) * (1 - Math.exp(-3 * dt));
     ptr.ny += (((ptr.y / H) * 2 - 1) * (ptr.y > -9000 ? 1 : 0) - ptr.ny) * (1 - Math.exp(-3 * dt));
     {
-      const push = smooth(0.06, 0.42, sp) * (1 - oW) * (1 - dW), drift = (1 - oW);
+      const push = smooth(0.069, 0.482, sp) * (1 - oW) * (1 - dW), drift = (1 - oW);
       _p.set(lerp(HPOS[0], DPOS[0], dW), lerp(HPOS[1], DPOS[1], dW), lerp(HPOS[2], DPOS[2], dW) - push * 1.4);
       _p.set(lerp(_p.x, OPOS[0], oW), lerp(_p.y, OPOS[1], oW), lerp(_p.z, OPOS[2], oW));
       _p.x += Math.sin(time * 0.11) * 0.3 * drift + ptr.nx * 0.4 * drift; _p.y += Math.sin(time * 0.083) * 0.14 * drift - ptr.ny * 0.22 * drift;
