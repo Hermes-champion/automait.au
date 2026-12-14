@@ -7,7 +7,16 @@ const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u00
 const cleanBlock = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max);
 const EMAIL = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-z]{2,}$/i;
 
-export async function onRequestPost({ request, env }) {
+// Phone alert to the owner's ntfy topic: time and call type only (the visitor's details stay in the calendar).
+function alertOwner(env, when, mode) {
+  if (!env.NTFY_TOPIC) return Promise.resolve();
+  return fetch('https://ntfy.sh/' + env.NTFY_TOPIC, {
+    method: 'POST', body: `${when}, ${mode === 'phone' ? 'phone call' : 'Google Meet'}. Details are in the hello@ calendar.`,
+    headers: { Title: 'New free chat booked', Tags: 'calendar', Priority: 'high', Click: 'https://calendar.google.com/' },
+  }).catch(() => {});
+}
+
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!cors(request)['Access-Control-Allow-Origin']) return json(request, { ok: false, error: 'Not allowed.' }, 403);
   let b; try { b = await request.json(); } catch { return json(request, { ok: false, error: 'Something went wrong. Please try again.' }, 400); }
   // spam guards: a hidden field people never fill, and forms sent faster than a person could
@@ -42,6 +51,7 @@ export async function onRequestPost({ request, env }) {
     if (mode === 'phone') ev.location = 'Phone: ' + phone;
     else ev.conferenceData = { createRequest: { requestId: crypto.randomUUID(), conferenceSolutionKey: { type: 'hangoutsMeet' } } };
     const made = await createEvent(env, ev);
+    waitUntil(alertOwner(env, melbourneLabel(slot), mode));
     return json(request, { ok: true, when: melbourneLabel(slot), mode, meet: made.hangoutLink || '' });
   } catch (e) {
     console.log('book failed', String(e));
