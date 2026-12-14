@@ -640,7 +640,7 @@ async function boot() {
     // scroll state
     const rawSp = STILL === 'storm' ? 0.0 : STILL === 'order' ? 0.964 : progressOf(stormSec);
     if (spS === null || STILL || reduce || firstFrame) spS = rawSp;
-    else spS += (rawSp - spS) * (1 - Math.exp(-(TOUCH ? 2.6 : 14) * Math.min(dt, 0.1)));
+    else spS += (rawSp - spS) * (1 - Math.exp(-(TOUCH ? 2.6 : 4.5) * Math.min(dt, 0.1)));
     const sp = spS;
     const orderStart = K.order[0];
     const dW = easeIO(env4(sp, K.desk));

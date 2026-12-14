@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ── smooth scroll ── */
   safe('lenis', function () {
     if (!ANIM || !window.Lenis) return;
-    lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.07, wheelMultiplier: 0.75, smoothWheel: true });
     lenis.on('scroll', ST.update);
     G.ticker.add(function (t) { lenis.raf(t * 1000); });
     G.ticker.lagSmoothing(0);
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
     tl.fromTo(plab.children, { y: 14 }, { y: 0, duration: K.labels[1] - K.labels[0], stagger: 0.004, ease: 'power2.out' }, K.labels[0]);
     tl.set({}, {}, 1);
     var shown = [false, false, false, false], lastN = -1;
-    ST.create({ trigger: '#top', start: 'top top', end: 'bottom bottom', scrub: (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 1.4 : true, animation: tl,
+    ST.create({ trigger: '#top', start: 'top top', end: 'bottom bottom', scrub: (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? 1.4 : 0.8, animation: tl,
       onUpdate: function (s) {
         var p = s.progress;
         // night to dawn: the veil and the bottom fade follow the 3D sky colour
