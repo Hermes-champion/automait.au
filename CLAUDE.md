@@ -27,3 +27,5 @@ Any static server from the repo root, e.g. `python -m http.server`, then open ht
 - `thanks/CLAUDE.md`: post-purchase download pages
 - `work/CLAUDE.md`: our work page and sample files
 - `social/CLAUDE.md`: social post images
+
+GitHub Pages publishes every file it is not told to skip. `_config.yml` lists each CLAUDE.md under `exclude` (folders starting with `_` are skipped anyway). A new folder note must be added there too, or it goes live.
