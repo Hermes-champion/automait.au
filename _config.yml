@@ -1,0 +1,23 @@
+# GitHub Pages (Jekyll) build settings.
+# Added 18 Dec 2026 only to keep the folder notes (CLAUDE.md) off the live site.
+# Setting "exclude" replaces Jekyll's default list, so the defaults are repeated here.
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - CLAUDE.md
+  - assets/CLAUDE.md
+  - blog/CLAUDE.md
+  - shop/CLAUDE.md
+  - social/CLAUDE.md
+  - templates/CLAUDE.md
+  - thanks/CLAUDE.md
+  - tools/CLAUDE.md
+  - work/CLAUDE.md
